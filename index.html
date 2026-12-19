@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>API、何で作る？</title>
+  <meta name="claude:search" content="APIを作るときの言語とフレームワークを比較するガイドページ。TypeScript・Python・Ruby・PHP・Go・Rust・Java・Kotlin・C#・Elixir・Swift・Dartと、Hono・FastAPI・Rails・Laravel（PHP版とRust版）・Gin・Axumなど38のライブラリを、学びやすさ・速さ・情報量のバーで比べられる。表示を切り替えると、全言語の上位20件と言語ごとの上位5件を、トレンド（ダウンロードの伸びかGitHubスター数）とTechEmpowerベンチマークで見られる。目的を選ぶとおすすめが出て、サイトの種類ごとの早見表もある。落ち着いた生成りと深緑の配色の、目に優しい読みもの風のデザイン。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-bg text-ink font-sans antialiased">
+  <header class="sticky top-0 z-10 border-b border-line bg-bg/95 backdrop-blur">
+    <div class="mx-auto flex max-w-[1240px] flex-wrap items-center gap-x-6 gap-y-1 px-4 py-3 sm:px-6">
+      <a href="#top" class="font-bold">API、何で作る？</a>
+      <nav class="-mx-1 flex flex-wrap gap-x-1 text-[15px] text-mute">
+        <a class="rounded-md px-2 py-1.5 hover:bg-paper hover:text-ink" href="#pick">目的から選ぶ</a>
+        <a class="rounded-md px-2 py-1.5 hover:bg-paper hover:text-ink" href="#libs">言語とライブラリ</a>
+        <a class="rounded-md px-2 py-1.5 hover:bg-paper hover:text-ink" href="#sites">サイト別の早見表</a>
+        <a class="rounded-md px-2 py-1.5 hover:bg-paper hover:text-ink" href="#tips">選び方のコツ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section id="pick" class="band bg-moss text-on-moss">
+      <div class="mx-auto grid max-w-[1240px] gap-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-12">
+        <div class="flex flex-col justify-between gap-6">
+          <div>
+            <h1 class="text-[clamp(32px,5vw,50px)] font-bold leading-[1.1]">API、<span class="inline-block">何で作る？</span></h1>
+            <p class="mt-4 max-w-[34em] text-[17px] leading-relaxed opacity-90">
+              12の言語と38のライブラリを、学びやすさ・速さ・情報量で並べました。
+              まずは大事にしたいことを一つ選んでください。上から順におすすめです。
+            </p>
+          </div>
+          <div>
+            <p class="mb-2 text-[15px] opacity-80">大事にしたいこと</p>
+            <div id="needs" class="flex flex-wrap gap-2" role="tablist" aria-label="大事にしたいこと"></div>
+          </div>
+        </div>
+        <div id="answer" class="rounded-2xl bg-paper p-5 text-ink shadow-[0_1px_0_var(--line)] sm:p-7" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section id="libs" class="band">
+      <div class="mx-auto max-w-[1240px]">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <h2 class="text-[clamp(26px,3.4vw,36px)] font-bold leading-tight">言語とライブラリ</h2>
+          <div id="views" class="seg" role="tablist" aria-label="表示の切り替え">
+            <button role="tab" data-view="all" aria-selected="true">すべて</button>
+            <button role="tab" data-view="trend" aria-selected="false">トレンド</button>
+            <button role="tab" data-view="bench" aria-selected="false">ベンチマーク</button>
+          </div>
+        </div>
+        <div id="allView">
+          <div class="mt-5 flex justify-end">
+            <label class="flex items-center gap-2 text-[15px] text-mute">並べ替え
+              <select id="sort" class="h-11 rounded-lg border border-line bg-paper px-3 text-[16px] text-ink">
+                <option value="eco">情報量が多い順</option>
+                <option value="learn">学びやすい順</option>
+                <option value="perf">速い順</option>
+              </select>
+            </label>
+          </div>
+          <div id="langs" class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7" role="tablist" aria-label="言語"></div>
+          <div id="langInfo" class="mt-5"></div>
+          <div id="cards" class="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3"></div>
+          <p class="mt-6 text-[14px] text-mute">バーは5段階の目安です。公式のベンチマークではなく、実務でよく言われる評価をまとめたものです。</p>
+        </div>
+        <div id="rankView" hidden></div>
+      </div>
+    </section>
+
+    <section id="sites" class="band border-t border-line bg-paper">
+      <div class="mx-auto max-w-[1240px]">
+        <h2 class="text-[clamp(26px,3.4vw,36px)] font-bold leading-tight">サイト別の早見表</h2>
+        <p class="mt-3 max-w-[44em] text-mute">今回の主役はAPIの道具選びなので、こちらは補足です。作るものが決まっているときの、よくある組み合わせだけ並べています。</p>
+        <div id="cats" class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="サイトの分類"></div>
+        <ul id="siteList" class="mt-4 divide-y divide-line border-y border-line"></ul>
+      </div>
+    </section>
+
+    <section id="tips" class="band">
+      <div class="mx-auto max-w-[1240px]">
+        <h2 class="text-[clamp(26px,3.4vw,36px)] font-bold leading-tight">迷ったときの決め方</h2>
+        <div class="mt-6 grid gap-x-10 gap-y-6 md:grid-cols-2">
+          <div><h3 class="text-[18px] font-bold">知っている言語を優先する</h3><p class="mt-1 text-mute">新しい言語の習得とAPI設計を同時にやるのは大変です。少しでも書いたことがある言語のフレームワークから選ぶと、完成までが一番速くなります。</p></div>
+          <div><h3 class="text-[18px] font-bold">速さより「作りきれるか」</h3><p class="mt-1 text-mute">利用者が数万人になるまでは、RailsやLaravelでも速度はほぼ問題になりません。遅さの多くはDBの使い方が原因です。</p></div>
+          <div><h3 class="text-[18px] font-bold">全部入りか、軽量か</h3><p class="mt-1 text-mute">ログイン・管理画面・メールが要るなら全部入り（Rails・Laravel・Django）。数本のエンドポイントだけなら軽量（Hono・FastAPI・Gin）。</p></div>
+          <div><h3 class="text-[18px] font-bold">置き場所から逆算する</h3><p class="mt-1 text-mute">Cloudflare WorkersならHono、共用レンタルサーバーならPHP、AWS LambdaならGo・Rust・Honoが軽く動きます。</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="band border-t border-line text-[14px] text-mute">
+    <div class="mx-auto flex max-w-[1240px] flex-wrap justify-between gap-2">
+      <p>API、何で作る？ — 言語とライブラリの比較ガイド</p>
+      <p>情報は2026年12月時点の目安です。</p>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

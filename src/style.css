@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-acc: var(--acc);
+  --color-moss: var(--moss);
+  --color-on-moss: var(--on-moss);
+  --color-track: var(--track);
+  --font-sans: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+}
+
+/* 昼：生成りの紙と深い苔色 */
+:root {
+  color-scheme: light;
+  --bg: #f4f2ec;
+  --paper: #fbfaf6;
+  --ink: #23261f;
+  --mute: #5b6056;
+  --line: #dddad0;
+  --acc: #36685a;
+  --moss: #2f4a40;
+  --on-moss: #f1efe6;
+  --track: #e6e3d9;
+}
+/* 夜：同じ考え方で明るさだけ落とす */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
+    color-scheme: dark;
+    --bg: #1b1e1b; --paper: #232724; --ink: #e5e3da; --mute: #a3a89c;
+    --line: #353a35; --acc: #8fbfa9; --moss: #243a32; --on-moss: #e8e6dc; --track: #343934;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme: dark;
+  --bg: #1b1e1b; --paper: #232724; --ink: #e5e3da; --mute: #a3a89c;
+  --line: #353a35; --acc: #8fbfa9; --moss: #243a32; --on-moss: #e8e6dc; --track: #343934;
+}
+
+* { min-width: 0; }
+html { scroll-padding-top: 72px; scroll-behavior: smooth; }
+body { margin: 0; font-size: 16px; line-height: 1.7; overflow-x: clip; }
+.band {
+  padding-block: clamp(32px, 5vw, 72px);
+  padding-left: max(4vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(4vw, 16px, env(safe-area-inset-right, 0px));
+}
+.scroll { overflow-x: auto; scrollbar-width: thin; }
+.scroll > * { flex: none; }
+:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+#pick :focus-visible { outline-color: var(--on-moss); }
+
+.chip {
+  min-height: 44px; padding: 0 16px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--paper); color: var(--ink);
+  font-size: 15px; cursor: pointer; transition: background .15s, color .15s;
+}
+.chip:hover { border-color: var(--acc); }
+.chip[aria-selected=true] { background: var(--acc); border-color: var(--acc); color: var(--paper); }
+#needs .chip { background: transparent; color: var(--on-moss); border-color: color-mix(in srgb, var(--on-moss) 35%, transparent); }
+#needs .chip:hover { border-color: var(--on-moss); }
+#needs .chip[aria-selected=true] { background: var(--on-moss); color: var(--moss); border-color: var(--on-moss); }
+
+.bar { height: 6px; border-radius: 3px; background: var(--track); overflow: hidden; }
+.bar > i { display: block; height: 100%; border-radius: 3px; background: var(--acc); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
+/* 言語ボタンは折り返しの格子に並べて、全部が一度に見えるようにする */
+#langs .chip, #rlangs .chip { display: flex; align-items: center; gap: 8px; width: 100%; border-radius: 12px; padding: 0 14px; text-align: left; }
+#langs .chip .n, #rlangs .chip .n { margin-left: auto; font-size: 13px; opacity: .7; }
+
+/* すべて／トレンド／ベンチマークの切り替え */
+.seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 14px; background: var(--track); }
+.seg button { min-height: 44px; padding: 0 16px; border-radius: 10px; font-size: 15px; color: var(--mute); cursor: pointer; }
+.seg button:hover { color: var(--ink); }
+.seg button[aria-selected=true] { background: var(--paper); color: var(--ink); font-weight: 700; box-shadow: 0 1px 2px rgb(0 0 0 / .08); }
+.rbar { height: 10px; border-radius: 5px; background: var(--track); overflow: hidden; }
+.rbar > i { display: block; height: 100%; border-radius: 5px; background: var(--acc); }
