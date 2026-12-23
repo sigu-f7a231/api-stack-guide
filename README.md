@@ -1,5 +1,7 @@
 # API、何で作る？
 
+**サイトを見る：** https://sigu-f7a231.github.io/api-stack-guide/
+
 APIを作るときの言語とライブラリを比べるサイトです。12の言語と38のライブラリを、学びやすさ・速さ・情報量で並べています。トレンド（ダウンロード数の伸び、またはGitHubスター数）とTechEmpowerベンチマークのランキングも見られます。
 
 TypeScript + Vite + Tailwind CSS v4 で作っています。
